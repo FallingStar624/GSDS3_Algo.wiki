@@ -1,13 +1,13 @@
 # Week1
 
-### 별찍기 code review
+## 별찍기 code review
 
 - string 연산 from `sungwoopark95_0x02_BOJ2444`
-
+  
   `string(n, ‘c’)`
-
+  
   string class를 사용하여 `char`를 여러번 입력하고 싶을 때, 반복횟수 `n`과 반복을 원하는 문자`c`를 차례대로 넣어주면 된다.
-
+  
   ```cpp
   #include <iostream>
   #include <string>
@@ -16,16 +16,16 @@
   int main() {
       cout << string(5, '!') << endl;
       return 0;
-  }	
+  }    
   ```
-
+  
   ```cpp
   //output
   // !!!!!
   ```
-
+  
   위와 같이 코드를 작성하면 `!!!!!` 이렇게 `!`가 다섯 번 출력된다. 그런데 주의할 점은 argument의 순서를 바꿔 넣으면 안된다는 점이다.
-
+  
   ```cpp
   #include <iostream>
   #include <string>
@@ -40,18 +40,18 @@
       return 0;
   }
   ```
-
+  
   ```cpp
   //output
   // ║║║║║║║║║║║║║║║║║║║║║║║║║║║║║║║║║
   //33
   //║
   ```
-
+  
   순서를 바꿔서 입력하면 `║║║║║║║║║║║║║║║║║║║║║║║║║║║║║║║║║` 이렇게 전혀 예상치 못한 출력값이 나온다. 그 이유는 순서를 바꿔 입력할 경우, `!`를 ascii 코드를 통해 문자는 숫자로 숫자는 문자로 compiler가 해석하여 출력해주기 때문이다. 그 결과 `║`라는 문자가 33번 출력된다.
-
+  
   **code**
-
+  
   ```cpp
   #include <iostream>
   using namespace std;
@@ -72,27 +72,25 @@
       return 0;
   }
   ```
-
+  
   문제에서 이 방법을 사용하면 `2n-1`개의 줄을 관통하는 전체 규칙보다는 한줄씩 출력되는 부분의 규칙만 신경쓰면 되므로 좀 더 쉽게 문제에 접근할 수 있었다.
 
-  
-
 - 3항연산자 from `FallingStar_0x02_BOJ2446`
-
+  
   3항 연산은 `if`문의 축약형으로 파이썬에서도 많이 사용했었는데, cpp에서도 사용이 가능하다.
-
+  
    `condtion` **?** `true output` **:** `false output`
-
+  
   조건문과 물음표를 작성한 후,  조건문이 참일 시 나올 output과 거짓일 시 나올 output을 한 줄로 정의내릴 수 있다.
-
+  
   ```
   7==5 ? 4 : 3
   ```
-
+  
   예를 들어, 위와 같은 코드가 주어진다면, 7과 5는 다르므로 condition은 false이다. 따라서  결과는 3으로 결정된다.
-
+  
   **code**
-
+  
   ```cpp
   #include <iostream>
   
@@ -111,10 +109,10 @@
       return 0;
   }
   ```
-
+  
   코드에서는 for문에서 initialization인자의 condition을 정할 때 사용했다. `2N-1`개의 줄을 출력할 때, 이렇게 사용하면 N을 기준으로 그보다 클 때와 작을 때를 main의 함수의 namespace에서 따로 if문을 작성해줄 필요 없이 for문의 namespace에서 작성할 수 있다.  코드의 효율측면에서 변화는 없지만 숏코딩이 가능하다.
 
-### SWAP
+## SWAP
 
 - `<algorithm>` stl의 function 중 하나
 
@@ -131,4 +129,219 @@ int main () {
   return 0;
 }
 ```
+
+
+
+
+
+# Week2
+
+## Range-based FOR loop
+
+C++11 이후에 추가된 FOR 루프의 문법이다. Default 컴파일러의 버전을 잘 확인하도록 한다.
+
+문법은 `for ( declaration : range ) statement ;` 형태이다. 특정 배열 요소를 순서대로 하나씩 뽑아서 사용한다. 포인터를 신경쓰지 않고 특정 배열의 요소를 가져다 쓸 수 있는 장점이 있다. 하지만 자료형에 신경써야 한다. 편의를 위해 `Auto`로 쓰기도 하나 명시적이지 않아 헷갈리는 단점도 있다.
+
+
+
+```cpp
+string str {"Hello!"} ; 
+for (char c : str){
+	cout << "[" << c << "]" ;
+}
+cout << '\n' ; 
+
+// [H][e][l][l][o][!]
+```
+
+
+
+## Array(배열)이란?
+
+**배열(array)** 은 자료형이 같은 여러 개의 값을 연속적으로 저장할 수 있는 데이터 구조이다.
+
+💡 왜 자료형이 같아야 할까? Python의 `list` 는 여러 데이터 형이여도 되는데 말이다!!!
+
+배열에서 각 값은 배열 원소(element)라는 개별 공간에 저장된다. 컴퓨터는 이 모든 원소들을 메모리에 연속적으로 배치한다. 그렇기 때문에 정수 포인터로 "한 칸"의 개념을 정의하기 위해서는 자료형이 필요하다.
+
+![http://cplusplus.com/doc/tutorial/arrays/arrays1.png](http://cplusplus.com/doc/tutorial/arrays/arrays1.png)
+
+배열을 선언하는 구문에서는 다음과 같은 세 가지를 선언한다.
+
+- 각 원소에 저장될 값의 데이터형
+
+- 배열의 이름
+
+- 배열 원소의 개수
+
+```cpp
+// type name [elements];
+int foo [5];
+```
+
+## 배열의 성질
+
+1. O(1)에 k번째 원소를 확인/변경 가능
+
+2. 추가적으로 소모되는 메모리의 양(=Overhead)가 거의 없음
+
+3. **Cache hit rate**가 높음 (메모리 상에 붙어 있기 때문에)
+
+4. 메모리 상에 연속한 구간을 잡아야 해서 할당에 제약이 걸림 (충분한 공간이 있더라도 연속적으로 빈 공간이 없으면 할당이 되지 않음)
+
+
+
+[캐시가 동작하는 아주 구체적인 원리](https://parksb.github.io/article/29.html)
+
+
+
+### Principle of Locality
+
+'자주 사용하는 데이터’에 관한 판단은 지역성의 원리를 따르며, 지역성 원리는 시간 지역성(Temporal locality)과 공간 지역성(Spatial locality)으로 구분해서 볼 수 있다.
+
+
+
+![img](https://user-images.githubusercontent.com/6410412/54877425-e73f7280-4e61-11e9-9526-d33a04c189f3.png)
+
+
+
+**Cache Metrics** 
+
+캐시의 성능을 측정할 때는 히트 레이턴시(Hit latency)와 미스 레이턴시(Miss latency)가 중요한 요인으로 꼽힌다.
+
+CPU에서 요청한 데이터가 캐시에 존재하는 경우를 캐시 히트(Hit)라고 한다. 히트 레이턴시는 히트가 발생해 캐싱된 데이터를 가져올 때 소요되는 시간을 의미한다. 반면 요청한 데이터가 캐시에 존재하지 않는 경우를 캐시 미스(Miss)라고 하며, 미스 레이턴시는 미스가 발생해 상위 캐시에서 데이터를 가져오거나(L1 캐시에 데이터가 없어서 L2 캐시에서 데이터를 찾는 경우) 메모리에서 데이터를 가져올 때 소요되는 시간을 말한다.
+
+평균 접근 시간(Average access time)은 다음과 같이 구한다:
+
+$$
+\text{Miss rate} = {\text{Cache misses} \over \text{Cache acesses}} \\
+
+Average\,access\,time=Hit\,latency+ Miss rate × Miss latency
+$$
+
+캐시의 성능을 높이기 위해서는 캐시의 크기를 줄여 히트 레이턴시를 줄이거나, 캐시의 크기를 늘려 미스 비율을 줄이거나, 더 빠른 캐시를 이용해 레이턴시를 줄이는 방법이 있다.
+
+
+
+
+
+## 포인터 연산 (주소값 연산)
+
+**증감 연산자**: 1을 증가시키는 연산자. `a++`  `++a`
+
+증감 연산자는 포인터 변수에 대해서도 적용 가능하다! → **p++/p-- 와 같은 연산이 가능**하다는 뜻이다!
+
+그런데 같은 연산자이지만 똑같이 1씩 증감을 시키지 않는다! (연산자 오버로딩)
+
+예를 들어, int형 원소들로 이루어진 배열 `arr`와, int형 변수를 가리키는 int*형 포인터 `p`가 있다고 하자.
+
+`p`는 `arr`의 첫 번째 원소 `arr[0]`을 가리키고 있다. (`p = arr;` 혹은 `p = &arr[0]`)
+
+이 때 `p++;` 혹은 `p = p + 1` 연산을 실행하면 **p의 원래 주소값에 16진수로 4만큼 증가**하여 다음 원소`arr[1]`를 가리키게 된다.
+
+- **왜 4만큼 증감하는가?**
+
+**int는 4byte크기의 데이터 타입**이기 때문!!!
+
+**메모리 상에서 변수가 차지하는 방 한 칸의 크기가 4**이기 때문이다. 따라서 **실제 16진수로 이루어진 주소값은 4만큼 증가**했을지라도, **배열에서는 그 다음(+1) 원소인 `arr[1]`을 가리키는 것**이다!
+
+→ 여기서 우리는 `arr[0]`와 `arr[1]`이 배열 상에서는 1칸 거리를 가지지만, **메모리 공간 상에서는 4칸(즉, 4byte)만큼의 거리를 가지고 있다는 사실**을 알 수 있다. (double이면 8byte! char이면 1byte!)
+
+
+
+
+
+## 배열의 INSERT, DELETE
+
+```cpp
+#include <iostream>
+using namespace std;
+
+void insert(int idx, int num, int arr[], int& len){
+    for (int i = len; i > idx; i--) {
+        arr[i] = arr[i-1];
+    }
+    arr[idx] = num;
+    len++;
+}
+
+void erase(int idx, int arr[], int& len){
+    len--;
+    for (int i = idx; i < len; i++) {
+        arr[i] = arr[i+1];
+    }
+}
+
+void printArr(int arr[], int& len){
+  for(int i = 0; i < len; i++) cout << arr[i] << ' ';
+  cout << "\n\n";
+}
+
+void insert_test(){
+  cout << "***** insert_test *****\n";
+  int arr[10] = {10, 20, 30};
+  int len = 3;
+  insert(3, 40, arr, len); // 10 20 30 40
+  printArr(arr, len);
+  insert(1, 50, arr, len); // 10 50 20 30 40
+  printArr(arr, len);
+  insert(0, 15, arr, len); // 15 10 50 20 30 40
+  printArr(arr, len);
+}
+
+void erase_test(){
+  cout << "***** erase_test *****\n";
+  int arr[10] = {10, 50, 40, 30, 70, 20};
+  int len = 6;
+  erase(4, arr, len); // 10 50 40 30 20
+  printArr(arr, len);
+  erase(1, arr, len); // 10 40 30 20
+  printArr(arr, len);
+  erase(3, arr, len); // 10 40 30
+  printArr(arr, len);
+}
+
+int main(void) {
+  insert_test();
+  erase_test();
+}
+```
+
+
+
+## STL vector
+
+[참고 문서](https://cplusplus.com/reference/vector/vector/)
+
+```cpp
+#include <vector>
+using namespace std;
+
+int main(void) {
+  vector<int> v1(3, 5); // {5,5,5};
+  cout << v1.size() << '\n'; // 3
+  v1.push_back(7); // {5,5,5,7};
+
+  vector<int> v2(2); // {0,0};
+  v2.insert(v2.begin()+1, 3); // {0,3,0};
+
+  vector<int> v3 = {1,2,3,4}; // {1,2,3,4}
+  v3.erase(v3.begin()+2); // {1,2,4};
+
+  vector<int> v4; // {}
+  v4 = v3; // {1,2,4}
+  cout << v4[0] << v4[1] << v4[2] << '\n';
+  v4.pop_back(); // {1,2}
+  v4.clear(); // {}
+}
+```
+
+
+
+
+
+
+
+
+
 
