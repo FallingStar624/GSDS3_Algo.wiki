@@ -164,8 +164,6 @@ cout << '\n' ;
 
 배열에서 각 값은 배열 원소(element)라는 개별 공간에 저장된다. 컴퓨터는 이 모든 원소들을 메모리에 연속적으로 배치한다. 그렇기 때문에 정수 포인터로 "한 칸"의 개념을 정의하기 위해서는 자료형이 필요하다.
 
-![img](https://cplusplus.com/doc/tutorial/arrays/arrays1.png)
-
 배열을 선언하는 구문에서는 다음과 같은 세 가지를 선언한다.
 
 - 각 원소에 저장될 값의 데이터형
@@ -211,11 +209,7 @@ CPU에서 요청한 데이터가 캐시에 존재하는 경우를 캐시 히트(
 
 평균 접근 시간(Average access time)은 다음과 같이 구한다:
 
-$$
-\text{Miss rate} = {\text{Cache misses} \over \text{Cache acesses}} \\
-
-Average\,access\,time=Hit\,latency+ Miss rate × Miss latency
-$$
+`Average access time = Hit latency + Miss rate × Miss latency`
 
 캐시의 성능을 높이기 위해서는 캐시의 크기를 줄여 히트 레이턴시를 줄이거나, 캐시의 크기를 늘려 미스 비율을 줄이거나, 더 빠른 캐시를 이용해 레이턴시를 줄이는 방법이 있다.
 
