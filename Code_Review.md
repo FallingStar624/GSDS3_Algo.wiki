@@ -331,8 +331,9 @@ int main(void) {
 
 # Week3
 
-## Linked List
+## 연결리스트
 
+### 연결리스트 vs. 배열
 
 
 
