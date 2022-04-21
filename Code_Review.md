@@ -331,13 +331,133 @@ int main(void) {
 
 # Week3
 
-## 연결리스트
+## Linked List(연결리스트)란?
+
+**Linked List(연결리스트)** 는 원소들을 저장할 때 그 다음 원소가 있는 위치를 포함시키는 방식으로 데이터를 저장하는 자료구조이다.
+
+`정석적인 구현`
+:  NODE 구조체나 클래스를 만들어서 원소가 생성될 때 동적할당
+
+```cpp
+struct Node {
+   struct Node *prev, *next;
+   int data;
+};
+```
+💡 *STL list가 Doubly Linked List 구조를 가지고 있기 때문에 코테에서는 그냥 STL 가져다 쓰기!*
+
+## 연결리스트의 성질
+
+- k번째 원소를 찾기 위해 O(k)의 시간이 필요하다.
+- 임의의 위치에 원소를 추가하거나 임의 위치의 원소 제거가 O(1) 이다.
+- 메모리 상에 데이터들이 연속해있지 않으니까 Cache hit rate가 낮지만 할당이 쉽다.
 
 ### 연결리스트 vs. 배열
 
+||연결리스트|배열|
+|:---:|:---:|:---:|
+|k번째 원소의 접근|O(1)|O(k)|
+|임의 위치에 원소 추가/제거|O(N)|O(1)|
+|메모리 상의 배치|연속|불연속|
+|추가적으로 필요한 공간</br>(Overhead)|-|O(N)|
 
+**데이터 접근이 주 업무일 경우 → 배열**  
+**데이터 수정이 주 업무일 경우 → 연결리스트**
 
+## STL List
 
+[참고 문서](https://www.cplusplus.com/reference/list/list/)
+
+### 관련 함수 정리
+
+반복자
+
+- begin(): beginning iterator 반환
+- end(): end iterator 반환
+
+삽입
+
+- push_front(element): 리스트 맨 앞에 원소 추가
+- push_back(element): 리스트 맨 뒤에 원소 추가
+- insert(iterator, element): iterator가 가리키는 부분의 앞에 원소 추가
+
+삭제
+
+- pop_front(): 리스트 맨 앞의 원소 삭제
+- pop_back(): 리스트 맨 뒤의 원소 삭제
+- erase(iterator): iterator가 가리키는 부분의 원소 삭제
+
+조회
+
+- *iterator: iterator가 가리키는 원소에 접근
+- front(): 첫번째 원소 반환
+- back(): 마지막 원소 반환
+
+기타
+
+- empty(): 리스트가 비어있는지 여부
+- size(): 리스트 사이즈 반환
+
+```cpp
+int main() 
+{ 
+    // 리스트 생성 
+    list<int> a;  
+ 
+    // 원소 추가 
+    a.push_back(22); 
+    a.push_back(33); 
+    a.push_front(11); 
+    a.push_back(44); 
+    a.push_back(55); 
+  
+    // 반복자 생성 
+    list<int>::iterator iter = a.begin(); 
+ 
+    // 리스트 출력 
+    for(iter=a.begin(); iter!=a.end(); iter++) 
+    { 
+        cout << *iter << endl; // 원본 리스트: 11 22 33 44 55 
+    } 
+ 
+    cout << "" << endl; 
+    cout << "" << endl; 
+  
+    // 원소 삭제 
+    a.pop_front(); 
+    a.pop_back(); 
+     
+    for(iter=a.begin(); iter!=a.end(); iter++) 
+    { 
+        cout << *iter << endl; // 원소 삭제후 리스트: 22 33 44 
+    } 
+  
+    cout << "" << endl; 
+    
+    // 리스트 사이즈 출력 
+    cout << a.size() << endl; // 3 출력( 22, 33, 44 이므로) 
+  
+    // 리스트가 비어있는가 
+    cout << a.empty() << endl; // 비어있지 않으므로 0 반환 
+      
+    // 리스트 첫번째 원소 출력 
+    cout << a.front() << endl; // 22 
+  
+    // 리스트 마지막 원소 출력 
+    cout << a.back() << endl; // 44 
+  
+    cout << "" << endl; 
+ 
+    // 반복자 2번째 위치로 이동 
+    iter++; // 반복자가 두번째 원소(33)를 가리킴 
+    iter++; // 반복자가 세번째 원소(44)를 가리킴 
+    a.insert(iter, 55555); 
+    for(iter=a.begin(); iter!=a.end(); iter++) 
+    { 
+        cout << *iter << endl; //세번째 원소(44) 전에 추가하는 것(22,55555,33,44) 
+    }  
+}
+```
 
 
 
