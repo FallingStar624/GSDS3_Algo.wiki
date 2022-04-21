@@ -377,7 +377,10 @@ struct Node {
 집합에서 요소 하나하나를 읽어오는 방법
 
 - begin : 집합의 첫 번째 요소의 주소 반환
-- end : <span style="color:red">집합의 마지막 번째 다음 요소의 주소</span> 반환
+- end : ****집합의 마지막 번째 다음 요소의 주소**** 반환
+
+![image](https://user-images.githubusercontent.com/86343047/164389984-f95bd191-38ab-4a60-81d1-18ae543fd3b2.png)
+
 
 ### 예시
 ```cpp
@@ -434,7 +437,7 @@ int main()
     iter++; // 반복자가 두번째 원소(33)를 가리킴 
     iter++; // 반복자가 세번째 원소(44)를 가리킴 
     a.insert(iter, 55555); 
-    for(iter=a.begin(); iter!=a.end(); iter++)  // for(auto i : L) 도 사용가능
+    for(iter=a.begin(); iter!=a.end(); iter++)  // for(auto i : a) cout << i << ' '; 도 사용가능
     { 
         cout << *iter << endl; //세번째 원소(44) 전에 추가하는 것(22,55555,33,44) 
     }  
