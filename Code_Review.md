@@ -303,6 +303,8 @@ int main(void) {
 
 ## STL vector
 
+*배열은 크기가 고정이고 vector는 크기가 동적으로 변한다*
+
 [참고 문서](https://cplusplus.com/reference/vector/vector/)
 
 ```cpp
@@ -368,36 +370,16 @@ struct Node {
 
 [참고 문서](https://www.cplusplus.com/reference/list/list/)
 
-### 관련 함수 정리
+[관련함수 정리](https://losskatsu.github.io/programming/c-stl-list/#1-%EA%B4%80%EB%A0%A8-%ED%95%A8%EC%88%98-%EC%A0%95%EB%A6%AC)
 
-반복자
+### iterator
 
-- begin(): beginning iterator 반환
-- end(): end iterator 반환
+집합에서 요소 하나하나를 읽어오는 방법
 
-삽입
+- begin : 집합의 첫 번째 요소의 주소 반환
+- end : <span style="color:red">집합의 마지막 번째 다음 요소의 주소</span> 반환
 
-- push_front(element): 리스트 맨 앞에 원소 추가
-- push_back(element): 리스트 맨 뒤에 원소 추가
-- insert(iterator, element): iterator가 가리키는 부분의 앞에 원소 추가
-
-삭제
-
-- pop_front(): 리스트 맨 앞의 원소 삭제
-- pop_back(): 리스트 맨 뒤의 원소 삭제
-- erase(iterator): iterator가 가리키는 부분의 원소 삭제
-
-조회
-
-- *iterator: iterator가 가리키는 원소에 접근
-- front(): 첫번째 원소 반환
-- back(): 마지막 원소 반환
-
-기타
-
-- empty(): 리스트가 비어있는지 여부
-- size(): 리스트 사이즈 반환
-
+### 예시
 ```cpp
 int main() 
 { 
@@ -458,7 +440,6 @@ int main()
     }  
 }
 ```
-
 
 
 
