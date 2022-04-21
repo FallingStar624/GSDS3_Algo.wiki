@@ -434,7 +434,7 @@ int main()
     iter++; // 반복자가 두번째 원소(33)를 가리킴 
     iter++; // 반복자가 세번째 원소(44)를 가리킴 
     a.insert(iter, 55555); 
-    for(iter=a.begin(); iter!=a.end(); iter++) 
+    for(iter=a.begin(); iter!=a.end(); iter++)  // for(auto i : L) 도 사용가능
     { 
         cout << *iter << endl; //세번째 원소(44) 전에 추가하는 것(22,55555,33,44) 
     }  
