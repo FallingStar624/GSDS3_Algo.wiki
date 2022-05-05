@@ -501,13 +501,11 @@ class Stack{
 private:
     int stack_size;
     int num_elem;
-// member functions
-    //constructor
-public:
     int* stack_bottom;
     int* stack_top;
     int* cur_ptr;
-
+// member functions &constructor
+public:
     Stack(int, int*);
     void push(int);
     void pop();
