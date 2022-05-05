@@ -506,13 +506,25 @@ private:
     int* cur_ptr;
 // member functions &constructor
 public:
+    Stack();
     Stack(int, int*);
     void push(int);
     void pop();
     int size();
     bool empty();
     int top();
+
+    static void test_stack();
 };
+
+Stack::Stack(){   // 기본 사이즈는 10
+    int *arr = new int[10]; 
+    stack_size  = 10;
+    stack_bottom = arr+stack_size-1;  // 첫번째 : bottom
+    stack_top = arr;   // 마지막 : top 
+    cur_ptr = stack_bottom; // 처음에는 bottom pointing
+    num_elem = 0;
+}
 
 Stack::Stack(int s, int* arr){
     stack_size = s;
@@ -532,7 +544,6 @@ void Stack::pop(){
         std::cout << -1;
         return; 
     }
-    std::cout << *(cur_ptr);
     *(cur_ptr) = 0;
     cur_ptr++; // 하나 빠지면 포인터 밑으로 한칸 
     num_elem --;
@@ -551,6 +562,23 @@ int Stack::top(){
         return -1;
     }
     return *(cur_ptr);
+}
+
+void Stack::test_stack(){
+    Stack s;
+    s.push(10);
+    s.push(20);
+    s.push(30);
+    s.pop();
+    cout << s.top() << endl;
+    cout << s.top() <<endl;
+    cout << s.top() << endl;
+    cout << s.empty()<<endl;
+}
+
+
+int main(){
+    Stack::test_stack();
 }
 ```
 
