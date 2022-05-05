@@ -493,6 +493,9 @@ S1.swap(S2);         // 서로 다른 두 스택의 element를 바꾸는 functio
 
 #### 1) Stack class+function 구현
 ```
+#include <iostream>
+using namespace std;
+
 class Stack{
 // member variables
 private:
@@ -508,9 +511,9 @@ public:
     Stack(int, int*);
     void push(int);
     void pop();
-    void size();
-    void empty();
-    void top();
+    int size();
+    bool empty();
+    int top();
 };
 
 Stack::Stack(int s, int* arr){
@@ -536,23 +539,20 @@ void Stack::pop(){
     cur_ptr++; // 하나 빠지면 포인터 밑으로 한칸 
     num_elem --;
 }
-void Stack::size(){
-    std::cout << num_elem;
+int Stack::size(){
+    return num_elem;
 }
-void Stack::empty(){
+bool Stack::empty(){
     if(cur_ptr == stack_bottom){
-        std::cout << 1;
+        return true;
     }
-    else{
-        std::cout << 0;
-    }
+    return false;
 }
-void Stack::top(){
+int Stack::top(){
     if(cur_ptr == stack_bottom){
-        std::cout << -1;
-        return;
+        return -1;
     }
-    std::cout << *(cur_ptr);
+    return *(cur_ptr);
 }
 ```
 
