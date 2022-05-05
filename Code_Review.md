@@ -444,5 +444,166 @@ int main()
 }
 ```
 
+# Week4 
 
+## Stack 
+- Last in First out (LIFO) 방식으로 원소를 저장하며 입출력하는 자료구조
+![image](https://user-images.githubusercontent.com/97454766/166864875-d6254d7a-62d8-49eb-8661-d271ee6de87e.png)
+
+
+## Stack의 성질
+- 원소의 추가 = O(1)   
+- 원소의 제거 = O(1) 
+- 최상단 원소의 확인 = O(1)
+- 최상단 원소가 아닌 원소들의 확인과 변경은 원칙적으로는 불가능
+(추가,제거, 원소 확인되는 위치가 `top`으로 고정됨)
+
+
+## STL Stack
+```
+#include <stack>     // stack library
+#include <iostream>
+using namespace std;
+
+int main(){
+stack<int> S1;      // stack<자료형> 스택명  형식으로 선언, 
+stack<int> S2;
+stack<int> S3[10];  // "stack"을 담는 array 선언 가능 : 
+                    // S3[0], S3[1], ... 은 각각의 서로 다른 Stack
+
+S1.push(10);        // [10]         , `top` : 10
+S1.push(20);        // [10, 20]     , `top` : 20  (10 현재 접근 불가)
+S1.push(30);        // [10, 20, 30] , `top` : 30  (10, 20 현재 접근 불가)
+
+S1.pop();           // [10, 20]   , 최상단 element 30이 내보냄 
+// cout << S1.pop();    // error : python과 달리, c++의 pop은 return이 없음
+cout << S1.top();   // [10, 20]   , 최상단 element인 20 출력
+
+S1.empty();         // 스택이 비었을 경우 true , 아닐 경우 false 반환
+
+cout << S1.size();          // 스택의 사이즈 return
+
+S1.swap(S2);         // 서로 다른 두 스택의 element를 바꾸는 function
+//S1.clear;          // 스택은 clear 함수를 지원하지 않는다.
+
+}
+```
+
+## array를 이용한 구현 
+
+#### 1) Stack class+function 구현
+```
+class Stack{
+// member variables
+private:
+    int stack_size;
+    int num_elem;
+// member functions
+    //constructor
+public:
+    int* stack_bottom;
+    int* stack_top;
+    int* cur_ptr;
+
+    Stack(int, int*);
+    void push(int);
+    void pop();
+    void size();
+    void empty();
+    void top();
+};
+
+Stack::Stack(int s, int* arr){
+    stack_size = s;
+    stack_bottom = arr+s-1;  // 첫번째 : bottom
+    stack_top = arr;   // 마지막 : top 
+    cur_ptr = stack_bottom; // 처음에는 bottom pointing
+    num_elem = 0;
+}
+void Stack::push(int val){
+    if(cur_ptr==stack_top) return;
+    *(cur_ptr-1) = val;
+    cur_ptr = cur_ptr-1;// 하나 들어오면 포인터도 위로 한칸
+    num_elem ++;   // 
+}
+void Stack::pop(){
+    if(cur_ptr == stack_bottom){
+        std::cout << -1;
+        return; 
+    }
+    std::cout << *(cur_ptr);
+    *(cur_ptr) = 0;
+    cur_ptr++; // 하나 빠지면 포인터 밑으로 한칸 
+    num_elem --;
+}
+void Stack::size(){
+    std::cout << num_elem;
+}
+void Stack::empty(){
+    if(cur_ptr == stack_bottom){
+        std::cout << 1;
+    }
+    else{
+        std::cout << 0;
+    }
+}
+void Stack::top(){
+    if(cur_ptr == stack_bottom){
+        std::cout << -1;
+        return;
+    }
+    std::cout << *(cur_ptr);
+}
+```
+
+#### 2) Stack function만 구현하기 (인터넷 자료 참고)
+url : [[Algorithm][Stack] 스택 개념 및 구현](https://aronglife.tistory.com/entry/AlgorithmStack-%EC%8A%A4%ED%83%9D-%EA%B0%9C%EB%85%90-%EB%B0%8F-%EA%B5%AC%ED%98%84)
+```
+#include <stdio.h>
+#include <iostream>
+ 
+int MAXLEN = 10;
+int S[MAXLEN]; // 길이는 사용자 설정.
+int curidx{-1};
+ 
+// push함수
+void Spush(int data){
+    curidx++;
+    
+	if(curidx == MAXLEN) {
+    	printf("Exceed stack size\n");
+        return;
+    }
+    else    S[curidx] = data;
+}
+ 
+// pop 함수
+void Spop(){
+    if( curidx == -1){
+        printf("No data in stack\n");
+        return;
+    }
+    else    curidx--;
+}
+ 
+// top함수
+int Stop(){
+    if(curidx == -1){
+        printf("No data in stack\n");
+        return -1;
+    }
+    else return S[curidx];
+}
+ 
+// size() 함수
+int Ssize(){
+    return curidx+1;
+}
+ 
+// empty()함수
+int isSempty(){
+    if (!(curidx+1)) return 1;
+    else return 0;
+}
+```
 
