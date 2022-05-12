@@ -633,3 +633,56 @@ int isSempty(){
 }
 ```
 
+# Week6
+
+## BOJ_11003: 최솟값 찾기
+
+- 아이디어는 덱을 정렬된 상태(오름차순)로 유지하고, 덱의 최댓값을 현재 num으로 유지하는 것. 범위 안의 최솟값만 알면 되기 때문에, num보다 큰 값은 유지할 필요가 없다.
+- num이 들어오면 
+- 1) dq.back을 보면서 num보다 크면 다 pop -> 오름차순으로 정렬됨
+  2) num을 push
+  3) front를 본다. front는 제일 작은 수. 이제 range 조건에 맞는지를 체크.
+
+```c++
+for (int i = 0; i < n; ++i) {
+  int num;
+  cin >> num;
+  
+  // 1)
+  while (!dq.empty() && dq.back().second >= num) {
+    dq.pop_back();
+  }
+
+  // 2)
+  dq.push_back({i, num});
+
+  // 3)
+  if (dq.front().first <= i - m) {
+    dq.pop_front();
+  }
+
+  cout << dq.front().second << " ";
+}
+```
+
+- 같은 맥락으로 우선순위큐를 사용해도 해결 가능하다. 단, 메모리를 더 많이 잡아먹고, push마다 정렬을 하기 때문에 속도도 더 느리다.
+
+## BOJ_1021 회전하는 큐
+
+- 아이디어는 덱의 사이즈 / 2를 index와 비교하는 것. 그렇게 하면 2번 연산이 필요한지 3번 연산이 필요한지 판단할 수 있다.
+
+## BOJ_4949 균형잡힌 세상
+
+- STL Stack 사용 시 조심해야 하는 부분: top, pop은 empty면 runtime error!
+- top, pop 연산을 하기 전에 empty 체크를 꼭 해야 한다.
+
+```c++
+if (stk.top() != '(') return false; // runtime error 발생 가능
+if (stk.empty() || stk.top() != '(') return false; // top 전에 empty 체크. empty면 뒤 안 봄
+```
+
+## BOJ_2504 괄호의 값
+
+- 괄호를 체크하면서 값도 함께 저장
+- 더해질 값을 tmp로 두고 stack에 괄호가 push/pop될 때마다 괄호의 종류에 맞게 2 또는 3을 곱하거나 나눈다.
+
